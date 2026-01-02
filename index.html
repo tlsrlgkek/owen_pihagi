@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>오오에 피하기</title>
+  <style>
+    body { 
+      text-align: center; 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      padding: 0; 
+      background-color: #e4e4e4; /* 홈페이지 배경 */
+    }
+    h2 { margin-top: 10px; }
+
+    /* 캐릭터 선택 화면 */
+    #charSelectScreen { display: block; margin-top: 20px; }
+    #charSelect {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      justify-content: center;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    .charBtn {
+      border: 1px solid #ccc;
+      cursor: pointer;
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #f0f0f0;
+      transition: transform 0.1s;
+    }
+    .charBtn:hover { transform: scale(1.05); }
+    .charBtn img { width: 70%; height: 70%; object-fit: contain; }
+
+    #randomSelectWrap { margin-top: 14px; text-align: center; }
+    #randomBtn {
+      font-size: 16px; padding: 6px 20px; cursor: pointer;
+      border-radius: 8px; background-color: #eee; border: 1px solid #ccc;
+      transition: background-color 0.2s;
+    }
+    #randomBtn:hover { background-color: #ddd; }
+
+    /* BGM 선택 */
+    #bgmControls {
+      margin-top: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .bgmBtnSelect {
+      padding: 6px 12px;
+      font-size: 14px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background-color: #eee;
+      transition: background-color 0.2s;
+    }
+    .bgmBtnSelect:hover { background-color: #ddd; }
+
+    /* 게임 화면 */
+    #canvas_container { 
+      display: none; 
+      margin-top: 10px; 
+      position: relative; 
+      background-color: #FFFFFF; 
+      padding: 10px; 
+      border-radius: 8px; 
+    }
+    canvas { 
+      border: 1px solid black; 
+      display: block; 
+      margin: 0 auto; 
+      background-color: #FFFFFF; 
+      touch-action: none; 
+      position: relative;
+      z-index: 1;
+    }
+
+    #mobileControls,
+    #gameControls {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    #mobileControls button,
+    #gameControls button {
+      font-size: 16px;
+      width: 80px;
+      height: 50px;
+      cursor: pointer;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      background-color: #eee;
+      transition: background-color 0.2s;
+    }
+    #mobileControls button:hover,
+    #gameControls button:hover { background-color: #ddd; }
+
+    .bgm-credit { font-size: 12px; color: gray; margin-top: 4px; }
+
+    #footerCredit { font-size: 12px; color: gray; margin-top: 20px; margin-bottom: 6px; }
+  </style>
+</head>
+<body>
+  <h2>오오에 피하기</h2>
+
+  <div id="charSelectScreen">
+    <h3>캐릭터 선택</h3>
+    <div id="charSelect"></div>
+    <div id="randomSelectWrap">
+      <button id="randomBtn">🎲 랜덤</button>
+    </div>
+    <div id="bgmControls">
+      <button class="bgmBtnSelect" data-src="sounds/bgm1.mp3">BGM1</button>
+      <button class="bgmBtnSelect" data-src="sounds/bgm2.mp3">BGM2</button>
+      <button class="bgmBtnSelect" data-src="sounds/bgm3.mp3">BGM3</button>
+      <button class="bgmBtnSelect" data-src="sounds/bgm4.mp3">BGM4</button>
+      <button class="bgmBtnSelect" id="toggleBGM">ON/OFF</button>
+    </div>
+  </div>
+
+  <div id="canvas_container">
+    <canvas id="canvas" width="360" height="720"></canvas>
+
+    <div id="mobileControls">
+      <button id="btnLeft">◀</button>
+      <button id="btnRight">▶</button>
+    </div>
+
+    <div id="gameControls">
+      <button class="bgmBtnSelect" data-src="sounds/bgm1.mp3">BGM1</button>
+      <button class="bgmBtnSelect" data-src="sounds/bgm2.mp3">BGM2</button>
+      <button class="bgmBtnSelect" data-src="sounds/bgm3.mp3">BGM3</button>
+      <button class="bgmBtnSelect" data-src="sounds/bgm4.mp3">BGM4</button>
+      <button id="toggleBGMGame" class="bgmBtnSelect">ON/OFF</button>
+      <button id="toMainBtn">🏠 메인으로</button>
+    </div>
+
+    <div class="bgm-credit">BGM: Ooe 大穢 ED</div>
+  </div>
+
+  <div id="footerCredit">게임 제작 : @0o0e0A</div>
+
+  <script src="scripts/game.js"></script>
+</body>
+</html>
